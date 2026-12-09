@@ -1,0 +1,106 @@
+{
+  "task": "building_segmentation",
+  "model_version": "building-damage-v0.1",
+  "checkpoint": "ml\\checkpoints\\seg_baseline.pt",
+  "split_events": {
+    "train": [
+      "synthetic_event_01",
+      "synthetic_event_02"
+    ],
+    "val": [
+      "synthetic_event_03"
+    ],
+    "test": [
+      "synthetic_event_00"
+    ]
+  },
+  "best_val_iou": 0.7785,
+  "held_out_test_metrics": {
+    "iou": 0.7524,
+    "dice_f1": 0.8587,
+    "precision": 0.7582,
+    "recall": 0.9899
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7847,
+      "val": {
+        "iou": 0.0767,
+        "dice_f1": 0.1424,
+        "precision": 0.083,
+        "recall": 0.5001
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6425,
+      "val": {
+        "iou": 0.1743,
+        "dice_f1": 0.2968,
+        "precision": 0.1796,
+        "recall": 0.8549
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5756,
+      "val": {
+        "iou": 0.3725,
+        "dice_f1": 0.5428,
+        "precision": 0.3811,
+        "recall": 0.943
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.5457,
+      "val": {
+        "iou": 0.6145,
+        "dice_f1": 0.7612,
+        "precision": 0.6289,
+        "recall": 0.9641
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.5123,
+      "val": {
+        "iou": 0.7215,
+        "dice_f1": 0.8382,
+        "precision": 0.734,
+        "recall": 0.977
+      }
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.4967,
+      "val": {
+        "iou": 0.7439,
+        "dice_f1": 0.8532,
+        "precision": 0.7517,
+        "recall": 0.9863
+      }
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.4871,
+      "val": {
+        "iou": 0.7585,
+        "dice_f1": 0.8626,
+        "precision": 0.7628,
+        "recall": 0.9925
+      }
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.4659,
+      "val": {
+        "iou": 0.7785,
+        "dice_f1": 0.8754,
+        "precision": 0.7817,
+        "recall": 0.9948
+      }
+    }
+  ]
+}

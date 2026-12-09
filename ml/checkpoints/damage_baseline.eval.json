@@ -1,0 +1,177 @@
+{
+  "task": "damage_classification",
+  "model_version": "building-damage-v0.1",
+  "checkpoint": "ml\\checkpoints\\damage_baseline.pt",
+  "split_events": {
+    "train": [
+      "synthetic_event_01",
+      "synthetic_event_02"
+    ],
+    "val": [
+      "synthetic_event_03"
+    ],
+    "test": [
+      "synthetic_event_00"
+    ]
+  },
+  "class_counts_train": {
+    "no_damage": 20,
+    "minor_damage": 5,
+    "major_damage": 8,
+    "destroyed": 13
+  },
+  "best_val_macro_f1": 1.0,
+  "held_out_test_metrics": {
+    "macro_f1": 0.881,
+    "per_class": {
+      "no_damage": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 5
+      },
+      "minor_damage": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571,
+        "support": 8
+      },
+      "major_damage": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 5
+      },
+      "destroyed": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "support": 2
+      }
+    },
+    "confusion_matrix": [
+      [
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        6,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        5,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "class_names": [
+      "no_damage",
+      "minor_damage",
+      "major_damage",
+      "destroyed"
+    ],
+    "sklearn_report": {
+      "no_damage": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5.0
+      },
+      "minor_damage": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1-score": 0.8571428571428571,
+        "support": 8.0
+      },
+      "major_damage": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5.0
+      },
+      "destroyed": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 2.0
+      },
+      "accuracy": 0.9,
+      "macro avg": {
+        "precision": 0.875,
+        "recall": 0.9375,
+        "f1-score": 0.8809523809523809,
+        "support": 20.0
+      },
+      "weighted avg": {
+        "precision": 0.95,
+        "recall": 0.9,
+        "f1-score": 0.9095238095238095,
+        "support": 20.0
+      }
+    },
+    "note": "Per-class precision/recall/F1 and macro-F1 reported to avoid masking rare severe classes."
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.1338,
+      "val_macro_f1": 0.1583
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6482,
+      "val_macro_f1": 0.4214
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.4744,
+      "val_macro_f1": 0.6083
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.4003,
+      "val_macro_f1": 0.7726
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.3593,
+      "val_macro_f1": 1.0
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.1922,
+      "val_macro_f1": 1.0
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.1656,
+      "val_macro_f1": 1.0
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.2452,
+      "val_macro_f1": 1.0
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.1252,
+      "val_macro_f1": 1.0
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.2187,
+      "val_macro_f1": 1.0
+    }
+  ]
+}

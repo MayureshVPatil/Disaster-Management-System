@@ -1,0 +1,51 @@
+project:
+  name: geospatial-disaster-assessment
+  default_crs: "EPSG:4326"
+  tile_size: 512
+  overlap: 64
+  damage_classes:
+    - no_damage
+    - minor_damage
+    - major_damage
+    - destroyed
+  review_class: unknown_review
+  review_threshold: 0.55
+  output_formats:
+    - geojson
+    - csv
+    - pdf
+  model_version: "building-damage-v0.1"
+
+preprocessing:
+  band_order: [1, 2, 3]
+  # ImageNet statistics used consistently across training and inference
+  normalization_means: [0.485, 0.456, 0.406]
+  normalization_stds: [0.229, 0.224, 0.225]
+  min_building_area_sq_m: 15.0
+  simplify_tolerance_m: 0.4
+  patch_size: 128
+  patch_context_scale: 1.5
+  dedup_iou_threshold: 0.45
+
+segmentation:
+  architecture: unet
+  encoder_name: resnet34
+  encoder_weights: imagenet
+  in_channels: 3
+  classes: 2
+  threshold: 0.5
+
+damage_classifier:
+  architecture: siamese_resnet18
+  in_channels: 3
+  num_classes: 4
+  pretrained_backbone: true
+
+training:
+  seed: 42
+  optimizer: AdamW
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  batch_size: 8
+  max_epochs: 20
+  early_stopping_patience: 5

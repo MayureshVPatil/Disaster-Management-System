@@ -1,0 +1,55 @@
+export const DAMAGE_META = {
+  no_damage: {
+    label: '0 - No Damage',
+    short: 'No Damage',
+    color: '#16a34a',
+    bg: '#dcfce7',
+    text: '#14532d',
+    symbol: '●',
+    dashArray: null,
+  },
+  minor_damage: {
+    label: '1 - Minor Damage',
+    short: 'Minor',
+    color: '#eab308',
+    bg: '#fef9c3',
+    text: '#713f12',
+    symbol: '▲',
+    dashArray: null,
+  },
+  major_damage: {
+    label: '2 - Major Damage',
+    short: 'Major',
+    color: '#f97316',
+    bg: '#ffedd5',
+    text: '#7c2d12',
+    symbol: '◆',
+    dashArray: '4 2',
+  },
+  destroyed: {
+    label: '3 - Destroyed',
+    short: 'Destroyed',
+    color: '#dc2626',
+    bg: '#fee2e2',
+    text: '#7f1d1d',
+    symbol: '■',
+    dashArray: null,
+  },
+  unknown_review: {
+    label: '? - Unknown / Review',
+    short: 'Review',
+    color: '#64748b',
+    bg: '#f1f5f9',
+    text: '#1e293b',
+    symbol: '?',
+    dashArray: '6 4',
+  },
+};
+
+export const DAMAGE_ORDER = [
+  'no_damage',
+  'minor_damage',
+  'major_damage',
+  'destroyed',
+  'unknown_review',
+];
